@@ -17,6 +17,8 @@ Use a widget’s **×** to remove it from the page. Open **Customize → Widgets
 
 Under **Customize → Wallpaper**, import a local image or video. The extension keeps one imported wallpaper alongside **Rosso Corsa**. The player pauses and resumes motion. Playback pauses when the tab is hidden, and the initial motion setting follows your reduced-motion preference.
 
+Custom shortcuts automatically load the website’s favicon. If the website’s standard favicon files are unavailable, Apex looks up its hostname through Google’s favicon service. The shortcut shows its initial if no icon loads.
+
 Click the weather widget to view the next few hours or search for a different city. The initial city is Bengaluru, as in the reference. Weather comes from [Open-Meteo](https://open-meteo.com/). The bundled scene, font, and layout work offline.
 
 ## Artwork

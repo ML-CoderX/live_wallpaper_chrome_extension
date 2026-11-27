@@ -35,6 +35,34 @@ function safeUrl(value) {
   try {url=new URL(/^[a-z][a-z\d+.-]*:/i.test(value)?value:'https://'+value);} catch {return null;}
   return ['http:','https:'].includes(url.protocol) && url.hostname && !url.username && !url.password ? url.href : null;
 }
+function loadShortcutLogo(tile,name,href) {
+  const initial=make('span','initial',Array.from(name)[0]?.toUpperCase() || '↗');
+  initial.setAttribute('aria-hidden','true');
+  tile.append(initial);
+  if(!href)return;
+
+  const site=new URL(href);
+  const sources=[new URL('/favicon.ico',site).href,new URL('/favicon.svg',site).href];
+  const host=site.hostname;
+  const publicDomain=host.includes('.') && !/^[\d.]+$|\.(?:local|localhost|internal|lan|test|invalid|example|home\.arpa)\.?$/i.test(host);
+  if(publicDomain){
+    const lookup=new URL('https://t0.gstatic.com/faviconV2');
+    lookup.search=new URLSearchParams({client:'SOCIAL',type:'FAVICON',size:'64',nfrp:'2',check_seen:'true',fallback_opts:'TYPE,SIZE,URL',url:'https://'+host+'/'});
+    sources.push(lookup.href);
+  }
+  const image=new Image();
+  image.className='site-logo';
+  image.alt='';
+  image.draggable=false;
+  image.referrerPolicy='no-referrer';
+  image.onload=()=>tile.replaceChildren(image);
+  let next=0;
+  function tryNext(){
+    if(next<sources.length)image.src=sources[next++];
+  }
+  image.onerror=tryNext;
+  tryNext();
+}
 function widgetContent(item) {
   const {id,name,url}=item;
   const box=make('div','content');
@@ -59,12 +87,13 @@ function widgetContent(item) {
       box.querySelector('#playToggle').onclick=toggleMotion; break;
     default: {
       const add=id==='add', el=make(add?'button':'a','shortcut');
-      if(!add) el.href=safeUrl(url)||'#';
+      const href=add?null:safeUrl(url);
+      if(!add) el.href=href||'#';
       el.title=add?'Add shortcut':name;
       const tile=make('span','tile'+(add?' add-tile':''));
       if(add) tile.innerHTML=icon('plus');
       else if(Object.hasOwn(logos,id)) tile.innerHTML=logo(id);
-      else tile.append(make('span','initial',Array.from(name)[0]?.toUpperCase() || '↗'));
+      else loadShortcutLogo(tile,name,href);
       el.append(tile,make('span','',add?'Add link':name));box.append(el);
       if(add)el.onclick=openLinkDialog;
     }
