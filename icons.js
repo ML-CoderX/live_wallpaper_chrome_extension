@@ -15,9 +15,7 @@ const strokes = {
   search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
   date:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>',
   type:'<path d="m3 19 6.5-15L16 19M6 14h7m3-5h6m-3 0v10"/>',
-  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
-  upload:'<path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/>',
-  arrow:'<path d="m9 5 7 7-7 7"/>'
+  upload:'<path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/>'
 };
 function icon(name) {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(strokes[name] || '')+'</svg>';

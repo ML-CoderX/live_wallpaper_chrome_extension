@@ -65,7 +65,7 @@ function loadShortcutLogo(tile,name,href) {
 }
 function widgetContent(item) {
   const {id,name,url}=item;
-  const box=make('div','content');
+  const box=make('div');
   switch(id) {
     case 'day': box.innerHTML='<h1 class="weekday" id="weekday"></h1>'; break;
     case 'date': box.innerHTML='<time id="dateText" class="metadata"></time>'; break;
@@ -183,7 +183,7 @@ function view(name) {
   }
   $('widgetsView').hidden=name!=='widgets';$('wallpapersView').hidden=name!=='wallpapers';
 }
-function openPanel(name='widgets'){
+function openPanel(name){
   editing=true;document.body.classList.add('editing');$('done').hidden=false;$('panel').hidden=false;
   $('customize').setAttribute('aria-expanded','true');view(name);renderWidgets();renderInventory();updateSceneChoices();
 }
@@ -341,8 +341,7 @@ function applyScene(){
   photo.style.backgroundImage=user&&!isVideo?'url("'+mediaUrl+'")':'';
   film.hidden=!isVideo;
   if(isVideo){
-    const src=mediaUrl;
-    if(film.getAttribute('src')!==src){film.src=src;film.load();}
+    if(film.getAttribute('src')!==mediaUrl){film.src=mediaUrl;film.load();}
   }else if(film.hasAttribute('src')){film.removeAttribute('src');film.load();}
   applyPlayback();layout();
 }
