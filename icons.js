@@ -23,7 +23,6 @@ function icon(name) {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(strokes[name] || '')+'</svg>';
 }
 const logos = {
-  apex:'<path fill="#ff584e" d="M0 19 8.1 5h4.7L4.7 19Zm7.6 0 8.1-14H20l6.7 14h-5.2l-3.9-8.6-5 8.6Z"/>',
   google:'<path fill="#4285F4" d="M21.8 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.5a4.8 4.8 0 0 1-2.1 3.1v2.6h3.4c2-1.8 3-4.5 3-7.6Z"/><path fill="#34A853" d="M12 22c2.7 0 5-1 6.8-2.5l-3.4-2.6c-.9.6-2 1-3.4 1-2.6 0-4.9-1.8-5.7-4.1H2.8v2.7A10.2 10.2 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.3 13.8a6 6 0 0 1 0-3.6V7.5H2.8a10 10 0 0 0 0 9Z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A9.7 9.7 0 0 0 12 2a10.2 10.2 0 0 0-9.2 5.5l3.5 2.7A6 6 0 0 1 12 6Z"/>',
   youtube:'<path fill="#ff353c" d="M23 7s-.3-2-1.4-2.5c-1.5-.8-9.6-.8-9.6-.8s-8.1 0-9.6.8C1.3 5 1 7 1 7S.5 9.4.5 12s.5 5 .5 5 .3 2 1.4 2.5c1.5.8 9.6.8 9.6.8s8.1 0 9.6-.8C22.7 19 23 17 23 17s.5-2.4.5-5S23 7 23 7Z"/><path fill="white" d="m10 8 6 4-6 4Z"/>',
   gmail:'<path fill="#4285f4" d="M1 5.5 5 8v12H2a1 1 0 0 1-1-1Z"/><path fill="#34a853" d="m19 8 4-2.5V19a1 1 0 0 1-1 1h-3Z"/><path fill="#ea4335" d="m5 5 7 5.2L19 5v5l-7 5-7-5Z"/><path fill="#c5221f" d="M1 6a2.4 2.4 0 0 1 3.8-2L5 4.2V10L1 7Z"/><path fill="#fbbc04" d="M23 6a2.4 2.4 0 0 0-3.8-2l-.2.2V10l4-3Z"/>',
@@ -31,5 +30,5 @@ const logos = {
   spotify:'<circle cx="12" cy="12" r="11" fill="#24db74"/><g fill="none" stroke="#103522" stroke-linecap="round"><path stroke-width="2.1" d="M5.5 8.7c4-1.4 9-1.2 13 1"/><path stroke-width="1.8" d="M6.4 12c3.7-1.1 7.8-.8 11.1 1"/><path stroke-width="1.6" d="M7.4 15.2c3.1-.8 6.2-.4 9.2.9"/></g>'
 };
 function logo(name) {
-  return '<svg viewBox="0 0 '+(name === 'apex' ? '27' : '24')+' 24" aria-hidden="true">'+logos[name]+'</svg>';
+  return '<svg viewBox="0 0 24 24" aria-hidden="true">'+logos[name]+'</svg>';
 }

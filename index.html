@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#190d11">
-  <title>Apex · New Tab</title>
-  <link rel="icon" href="assets/icon-48.png">
-  <link rel="preload" href="assets/apex-display.ttf" as="font" type="font/ttf" crossorigin>
+  <title>New Tab</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/gridsmoke-display.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script defer src="icons.js"></script>
   <script defer src="app.js"></script>
@@ -22,7 +22,7 @@
     <header><h1>Customize</h1><button class="icon-btn" id="closePanel" aria-label="Hide customization panel"><span data-icon="close"></span></button></header>
     <div class="tabs" role="group" aria-label="Customization category"><button class="tab active" data-view="widgets" aria-pressed="true">Widgets</button><button class="tab" data-view="wallpapers" aria-pressed="false">Wallpaper</button></div>
     <section id="widgetsView"><p class="hint">Drag widgets to move them. Use the switches to add or remove them.</p><div id="inventory"></div><button id="newLink" class="wide secondary"><span data-icon="plus"></span>Add shortcut</button><button id="resetPositions" class="text-btn">Reset positions</button></section>
-    <section id="wallpapersView" hidden><button id="defaultScene" class="scene-option"><span class="scene-thumb"></span><span><strong>Rosso Corsa</strong><small>Formula collection</small></span><span class="choice" data-icon="check"></span></button><div id="uploadChoice"></div><label class="wide secondary upload"><span data-icon="upload"></span>Import wallpaper<input id="upload" type="file" accept="image/*,video/*"></label><p class="hint">Choose an image or looping video from your device.</p><button class="setting" id="motionSwitch"><span>Wallpaper motion</span><span class="switch"></span></button></section>
+    <section id="wallpapersView" hidden><button id="defaultScene" class="scene-option"><span class="scene-thumb"></span><span><strong>Ember haze</strong><small>Default wallpaper</small></span><span class="choice" data-icon="check"></span></button><div id="uploadChoice"></div><label class="wide secondary upload"><span data-icon="upload"></span>Import wallpaper<input id="upload" type="file" accept="image/*,video/*"></label><p class="hint">Choose an image or looping video from your device.</p><button class="setting" id="motionSwitch"><span>Wallpaper motion</span><span class="switch"></span></button></section>
   </aside>
   <dialog id="linkDialog"><form id="linkForm"><header><h2>Add shortcut</h2><button class="icon-btn" type="button" data-close aria-label="Close"><span data-icon="close"></span></button></header><label>Name<input id="linkName" required maxlength="30" autocomplete="off" placeholder="My shortcut"></label><label>Website<input id="linkUrl" required maxlength="2048" autocomplete="url" placeholder="example.com"></label><p class="error" id="linkError" role="alert"></p><button class="wide solid">Add shortcut</button></form></dialog>
   <dialog id="weatherDialog"><header><h2>Weather</h2><button class="icon-btn" type="button" data-close aria-label="Close"><span data-icon="close"></span></button></header><div id="forecast"></div><form id="cityForm"><label>Weather location<input id="cityName" type="search" required placeholder="Search for a city"></label><button class="wide secondary">Find city</button></form><div id="cityResults" aria-live="polite"></div><a class="credit" href="https://open-meteo.com/" target="_blank" rel="noopener">Weather by Open-Meteo ↗</a></dialog>

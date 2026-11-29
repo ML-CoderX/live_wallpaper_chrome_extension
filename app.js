@@ -4,7 +4,7 @@ const canvas = $('canvas');
 const prefix = 'apex.v1.';
 const baseCity = {name:'Bengaluru', country:'India', lat:12.97, lon:77.59};
 const builtins = [
-  ['brand','Apex wordmark','type'], ['day','Weekday','type'], ['date','Date','date'],
+  ['day','Weekday','type'], ['date','Date','date'],
   ['clock','Clock','clock'], ['search','Search','search'], ['weather','Weather','partly'],
   ['player','Wallpaper player','image'], ['youtube','YouTube','link','https://www.youtube.com/'],
   ['gmail','Gmail','link','https://mail.google.com/'], ['github','GitHub','link','https://github.com/'],
@@ -24,7 +24,7 @@ const visible = id => read('visible.'+id,true);
 const city = () => read('city',baseCity);
 const motion = () => read('motion',!matchMedia('(prefers-reduced-motion: reduce)').matches);
 const imported = () => read('scene','default')==='import' && mediaMeta;
-const sceneName = () => imported() ? mediaMeta.name : 'Rosso Corsa';
+const sceneName = () => imported() ? mediaMeta.name : 'Ember haze';
 function notify(message) { $('notice').textContent=message; clearTimeout(noticeTimer); noticeTimer=setTimeout(()=>$('notice').textContent='',3000); }
 function make(tag,className,text) {
   const el=document.createElement(tag); if(className) el.className=className;
@@ -67,7 +67,6 @@ function widgetContent(item) {
   const {id,name,url}=item;
   const box=make('div','content');
   switch(id) {
-    case 'brand': box.innerHTML='<div class="brand">'+logo('apex')+'<span class="wordmark">APEX</span><span class="brand-rule"></span><span class="newtab">NEW TAB</span></div>'; break;
     case 'day': box.innerHTML='<h1 class="weekday" id="weekday"></h1>'; break;
     case 'date': box.innerHTML='<time id="dateText" class="metadata"></time>'; break;
     case 'clock': box.innerHTML='<span class="metadata"><i class="clockmark"></i><time id="clockText"></time></span>'; break;
@@ -138,7 +137,6 @@ function layout() {
     if(pos){x=pos.x*(W-w);y=pos.y*(H-h);}
     else {
       switch(id){
-        case 'brand':x=edge;y=edge;break;
         case 'weather':x=W-w-edge;y=edge;break;
         case 'day':x=(W-w)/2;y=dayTop;break;
         case 'date':x=metaX;y=metaY;break;
@@ -338,13 +336,12 @@ function applyPlayback(){
   updatePlayer();updateSceneChoices();
 }
 function applyScene(){
-  const photo=$('photo'),film=$('film'),user=imported(),isVideo=!user||mediaMeta.type.startsWith('video/');
+  const photo=$('photo'),film=$('film'),user=imported(),isVideo=user && mediaMeta.type.startsWith('video/');
   document.body.classList.toggle('custom-media',Boolean(user));
   photo.style.backgroundImage=user&&!isVideo?'url("'+mediaUrl+'")':'';
   film.hidden=!isVideo;
   if(isVideo){
-    const src=user?mediaUrl:'assets/rosso-corsa.mp4';
-    film.poster=user?'':'assets/rosso-corsa.webp';
+    const src=mediaUrl;
     if(film.getAttribute('src')!==src){film.src=src;film.load();}
   }else if(film.hasAttribute('src')){film.removeAttribute('src');film.load();}
   applyPlayback();layout();
